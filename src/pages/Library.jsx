@@ -33,7 +33,7 @@ export default function Library() {
       setLoading(true);
       const data = await apiFetch("/books");
       setBooks(data);
-      setLoading(false)
+      setLoading(false);
     }
 
     fetchBooks();
@@ -66,13 +66,13 @@ export default function Library() {
           <div className="loading-spinner" />
           <p>Loading library...</p>
         </div>
-      ) : 
+      ) : (
         <div className="book-grid">
           {books.map((book) => (
             <BookCard key={book.id} book={book} />
           ))}
         </div>
-      }
+      )}
     </div>
   );
 }

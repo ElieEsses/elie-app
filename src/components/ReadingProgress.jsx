@@ -68,10 +68,15 @@ export default function ReadingProgress({ book, onBookUpdated, onError }) {
     const year = date.getFullYear();
 
     const suffix =
-      day >= 11 && day <= 13 ? "th" :
-      day % 10 === 1 ? "st" :
-      day % 10 === 2 ? "nd" :
-      day % 10 === 3 ? "rd" : "th";
+      day >= 11 && day <= 13
+        ? "th"
+        : day % 10 === 1
+          ? "st"
+          : day % 10 === 2
+            ? "nd"
+            : day % 10 === 3
+              ? "rd"
+              : "th";
 
     return `${month} ${day}${suffix}, ${year}`;
   }
@@ -93,8 +98,10 @@ export default function ReadingProgress({ book, onBookUpdated, onError }) {
             </select>
             <ChevronDown size={16} />
           </div>
-          {(book.date_finished && book.status == "finished") && (
-              <p className="finished-date">Finished on {formatDate(book.date_finished)}</p>
+          {book.date_finished && book.status == "finished" && (
+            <p className="finished-date">
+              Finished on {formatDate(book.date_finished)}
+            </p>
           )}
         </div>
         {readingStatus == "finished" && (
