@@ -1,4 +1,5 @@
 import "../styles/Details.css";
+import "../styles/Loading.css";
 
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -92,7 +93,10 @@ export default function BookDetails() {
       </Link>
 
       {loading ? (
-        <p className="loading">Loading...</p>
+        <div className="loading">
+          <div className="loading-spinner" />
+          <p>Loading book...</p>
+        </div>
       ) : error ? (
         <p className="error">{error}</p>
       ) : book ? (
