@@ -154,13 +154,6 @@
   accent-color: #3c9663;
 }
 
-.loading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 200px;
-}
-
 .title-actions-button {
   display: inline-flex;
   align-items: center;

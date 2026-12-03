@@ -1,4 +1,5 @@
 import "../styles/Library.css";
+import "../styles/Loading.css";
 
 import { useEffect, useState } from "react";
 
@@ -12,6 +13,7 @@ export default function Library() {
   const [showAddBook, setShowAddBook] = useState(false);
   const [showNfcModal, setShowNfcModal] = useState(false);
   const [nfcUrl, setNfcUrl] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   function closeAddBook() {
     setShowAddBook(false);
@@ -28,8 +30,10 @@ export default function Library() {
 
   useEffect(() => {
     async function fetchBooks() {
+      setLoading(true);
       const data = await apiFetch("/books");
       setBooks(data);
+      setLoading(false)
     }
 
     fetchBooks();
@@ -57,11 +61,18 @@ export default function Library() {
       {showNfcModal && (
         <NfcLinkModal nfcLink={nfcUrl} onClose={() => setShowNfcModal(false)} />
       )}
-      <div className="book-grid">
-        {books.map((book) => (
-          <BookCard key={book.id} book={book} />
-        ))}
-      </div>
+      {loading ? (
+        <div className="loading">
+          <div className="loading-spinner" />
+          <p>Loading book...</p>
+        </div>
+      ) : 
+        <div className="book-grid">
+          {books.map((book) => (
+            <BookCard key={book.id} book={book} />
+          ))}
+        </div>
+      }
     </div>
   );
 }
