@@ -61,6 +61,21 @@ export default function ReadingProgress({ book, onBookUpdated, onError }) {
     }
   }
 
+  function formatDate(value) {
+    const date = new Date(value + "T00:00:00");
+    const day = date.getDate();
+    const month = date.toLocaleString("en-US", { month: "long" });
+    const year = date.getFullYear();
+
+    const suffix =
+      day >= 11 && day <= 13 ? "th" :
+      day % 10 === 1 ? "st" :
+      day % 10 === 2 ? "nd" :
+      day % 10 === 3 ? "rd" : "th";
+
+    return `${month} ${day}${suffix}, ${year}`;
+  }
+
   return (
     <div className="reading-section">
       <div className="reading-section-row">
@@ -78,6 +93,9 @@ export default function ReadingProgress({ book, onBookUpdated, onError }) {
             </select>
             <ChevronDown size={16} />
           </div>
+          {(book.date_finished && book.status == "finished") && (
+              <p className="finished-date">Finished on {formatDate(book.date_finished)}</p>
+          )}
         </div>
         {readingStatus == "finished" && (
           <div className="reading-rating-group">
