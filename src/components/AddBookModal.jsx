@@ -138,11 +138,11 @@ export default function AddBookModal({
                 <ScanBarcode size={19} strokeWidth={1.8} />
               </button>
             </div>
-            {showScanner && 
+            {showScanner && (
               <Suspense fallback={<p>Loading scanner...</p>}>
                 <BarcodeScanner onScan={handleBarcodeScan} />
               </Suspense>
-            }
+            )}
             {error && <p className="error">{error}</p>}
           </>
         )}

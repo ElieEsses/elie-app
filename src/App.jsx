@@ -33,12 +33,13 @@ export default function App() {
     return () => subscription.unsubscribe();
   }, []);
 
-  if (loading) return (
-    <div className="loading">
+  if (loading)
+    return (
+      <div className="loading">
         <div className="loading-spinner" />
         <p>Loading...</p>
-    </div>
-  );
+      </div>
+    );
 
   return (
     <Routes>
