@@ -1,3 +1,5 @@
+import "./styles/Loading.css";
+
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router";
 
@@ -31,7 +33,12 @@ export default function App() {
     return () => subscription.unsubscribe();
   }, []);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return (
+    <div className="loading">
+        <div className="loading-spinner" />
+        <p>Loading...</p>
+    </div>
+  );
 
   return (
     <Routes>

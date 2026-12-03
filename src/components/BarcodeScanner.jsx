@@ -21,8 +21,6 @@ export default function BarcodeScanner({ onScan }) {
       () => {},
     );
 
-    // startPromise.catch(console.error);
-
     startPromise
       .then(() => console.log("Camera started successfully"))
       .catch((err) => console.error("CAMERA FAILED:", err));

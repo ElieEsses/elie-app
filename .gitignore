@@ -36,3 +36,5 @@ dist-ssr
 .storybook
 *storybook.log
 storybook-static
+
+stats.html

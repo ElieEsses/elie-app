@@ -1,8 +1,8 @@
 import { ScanBarcode } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 
 import { apiFetch } from "../lib/api";
-import BarcodeScanner from "./BarcodeScanner";
+const BarcodeScanner = lazy(() => import("./BarcodeScanner"));
 
 export default function AddBookModal({
   book = null,
@@ -138,7 +138,11 @@ export default function AddBookModal({
                 <ScanBarcode size={19} strokeWidth={1.8} />
               </button>
             </div>
-            {showScanner && <BarcodeScanner onScan={handleBarcodeScan} />}
+            {showScanner && 
+              <Suspense fallback={<p>Loading scanner...</p>}>
+                <BarcodeScanner onScan={handleBarcodeScan} />
+              </Suspense>
+            }
             {error && <p className="error">{error}</p>}
           </>
         )}
