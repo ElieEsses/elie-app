@@ -64,7 +64,7 @@ export default function Library() {
       {loading ? (
         <div className="loading">
           <div className="loading-spinner" />
-          <p>Loading book...</p>
+          <p>Loading library...</p>
         </div>
       ) : 
         <div className="book-grid">
