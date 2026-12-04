@@ -1,9 +1,9 @@
 import { useState } from "react";
 
-import { supabase } from "../../lib/supabase";
+import { apiFetch } from "../../lib/api";
 import styles from "./Login.module.css";
 
-export default function Login() {
+export default function Login({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
@@ -11,15 +11,19 @@ export default function Login() {
   async function handleLogin(e) {
     e.preventDefault();
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    try {
+      const user = await apiFetch("/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (error) {
-      setError(error.message);
-    } else {
       setError(null);
+      onLogin(user);
+    } catch (error) {
+      setError(error.message);
     }
   }
 
