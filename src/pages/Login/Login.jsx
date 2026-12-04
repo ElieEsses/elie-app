@@ -1,8 +1,7 @@
-import "../styles/Login.css";
-
 import { useState } from "react";
 
-import { supabase } from "../lib/supabase";
+import { supabase } from "../../lib/supabase";
+import styles from "./Login.module.css";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -25,8 +24,8 @@ export default function Login() {
   }
 
   return (
-    <div className="login-page">
-      <div className="login-card">
+    <div className={styles["login-page"]}>
+      <div className={styles["login-card"]}>
         <h1>Elie's Home</h1>
         <form onSubmit={handleLogin}>
           <input

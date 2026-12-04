@@ -2,7 +2,7 @@ import { Ellipsis, Pencil, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { apiFetch } from "../lib/api";
-import ConfirmModal from "./ConfirmModal";
+import ConfirmModal from "./ConfirmModal/ConfirmModal";
 
 export default function BookNotes({ bookId }) {
   const [notes, setNotes] = useState([]);
