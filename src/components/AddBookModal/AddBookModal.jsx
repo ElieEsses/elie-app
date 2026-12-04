@@ -91,20 +91,22 @@ export default function AddBookModal({
       title={isEditMode ? "Edit book" : "Add a book"}
       onClose={onClose}
       actions={
-        <>
-          {isEditMode && (
-            <button
-              className="button delete-button"
-              type="button"
-              onClick={onBookDeleted}
-            >
-              Delete
+        foundBook && (
+          <>
+            {isEditMode && (
+              <button
+                className="button delete-button"
+                type="button"
+                onClick={onBookDeleted}
+              >
+                Delete
+              </button>
+            )}
+            <button className="button" type="button" onClick={handleSubmit}>
+              {isEditMode ? "Update" : "Add to library"}
             </button>
-          )}
-          <button className="button" type="button" onClick={handleSubmit}>
-            {isEditMode ? "Update" : "Add to library"}
-          </button>
-        </>
+          </>
+        )
       }
     >
       {!isEditMode && (
