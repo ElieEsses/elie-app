@@ -1,6 +1,8 @@
 import { Html5Qrcode, Html5QrcodeSupportedFormats } from "html5-qrcode";
 import { useEffect } from "react";
 
+import styles from "./BarcodeScanner.module.css";
+
 export default function BarcodeScanner({ onScan }) {
   useEffect(() => {
     const scanner = new Html5Qrcode("barcode-reader", {
@@ -31,5 +33,5 @@ export default function BarcodeScanner({ onScan }) {
       startPromise.then(() => scanner.stop()).catch(() => {});
     };
   }, [onScan]);
-  return <div id="barcode-reader" />;
+  return <div id="barcode-reader" className={styles["reader"]} />;
 }

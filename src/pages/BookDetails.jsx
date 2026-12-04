@@ -1,15 +1,15 @@
 import "../styles/Details.css";
-import "../styles/Loading.css";
 
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 
-import AddBookModal from "../components/AddBookModal";
+import AddBookModal from "../components/AddBookModal/AddBookModal";
 import BookDetailsActions from "../components/BookDetailsActions";
 import BookNotes from "../components/BookNotes";
-import ConfirmModal from "../components/ConfirmModal";
-import NfcLinkModal from "../components/NfcLinkModal";
+import ConfirmModal from "../components/ConfirmModal/ConfirmModal";
+import Loading from "../components/Loading/Loading";
+import NfcModal from "../components/NfcModal/NfcModal";
 import ReadingProgress from "../components/ReadingProgress";
 import { apiFetch } from "../lib/api";
 
@@ -93,10 +93,7 @@ export default function BookDetails() {
       </Link>
 
       {loading ? (
-        <div className="loading">
-          <div className="loading-spinner" />
-          <p>Loading book...</p>
-        </div>
+        <Loading message="Loading book..." />
       ) : error ? (
         <p className="error">{error}</p>
       ) : book ? (
@@ -147,7 +144,7 @@ export default function BookDetails() {
       )}
 
       {showNfcModal && (
-        <NfcLinkModal nfcLink={nfcUrl} onClose={() => setShowNfcModal(false)} />
+        <NfcModal nfcLink={nfcUrl} onClose={() => setShowNfcModal(false)} />
       )}
 
       {showEditModal && (

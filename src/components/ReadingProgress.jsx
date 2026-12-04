@@ -1,8 +1,8 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
-import Stars from "../components/Stars";
 import { apiFetch } from "../lib/api";
+import Stars from "./Stars/Stars";
 
 export default function ReadingProgress({ book, onBookUpdated, onError }) {
   const [pagesInput, setPagesInput] = useState(String(book.pages_read ?? 0));

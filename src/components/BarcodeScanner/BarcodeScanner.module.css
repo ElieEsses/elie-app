@@ -1,0 +1,9 @@
+.reader {
+  margin-top: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.reader video {
+  border-radius: 10px;
+}

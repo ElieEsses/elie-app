@@ -1,12 +1,11 @@
-import "../styles/Library.css";
-import "../styles/Loading.css";
-
 import { useEffect, useState } from "react";
 
-import AddBookModal from "../components/AddBookModal";
-import BookCard from "../components/BookCard";
-import NfcLinkModal from "../components/NfcLinkModal";
-import { apiFetch } from "../lib/api";
+import AddBookModal from "../../components/AddBookModal/AddBookModal";
+import BookCard from "../../components/BookCard/BookCard";
+import Loading from "../../components/Loading/Loading";
+import NfcModal from "../../components/NfcModal/NfcModal";
+import { apiFetch } from "../../lib/api";
+import styles from "./Library.module.css";
 
 export default function Library() {
   const [books, setBooks] = useState([]);
@@ -40,8 +39,8 @@ export default function Library() {
   }, []);
 
   return (
-    <div className="library-page">
-      <header className="library-header">
+    <div className={styles["library-page"]}>
+      <header className={styles["library-header"]}>
         <div>
           <h1>My Library</h1>
           <p>{books.length} books on your shelf</p>
@@ -59,15 +58,12 @@ export default function Library() {
         <AddBookModal onClose={closeAddBook} onBookAdded={handleBookAdded} />
       )}
       {showNfcModal && (
-        <NfcLinkModal nfcLink={nfcUrl} onClose={() => setShowNfcModal(false)} />
+        <NfcModal nfcLink={nfcUrl} onClose={() => setShowNfcModal(false)} />
       )}
       {loading ? (
-        <div className="loading">
-          <div className="loading-spinner" />
-          <p>Loading library...</p>
-        </div>
+        <Loading message="Loading library..." />
       ) : (
-        <div className="book-grid">
+        <div className={styles["book-grid"]}>
           {books.map((book) => (
             <BookCard key={book.id} book={book} />
           ))}

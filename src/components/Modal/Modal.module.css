@@ -1,0 +1,98 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.35);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+  width: min(600px, calc(100% - 32px));
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.header {
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+
+  color: #888;
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1;
+
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.close:hover {
+  background: #f3f3f3;
+  color: #242424;
+}
+
+.close:focus-visible {
+  outline: 2px solid #3b5ccc;
+  outline-offset: 2px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title svg {
+  color: #3b5ccc;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+@media (max-width: 600px) {
+  .modal-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal-actions .button {
+    width: 100%;
+  }
+}

@@ -1,4 +1,4 @@
-import "../styles/Confirm.css";
+import styles from "./ConfirmModal.module.css";
 
 export default function ConfirmModal({
   title,
@@ -8,9 +8,9 @@ export default function ConfirmModal({
   loading = false,
 }) {
   return (
-    <div className="confirm-overlay">
+    <div className={styles["confirm-overlay"]}>
       <div
-        className="confirm-modal"
+        className={styles["confirm-modal"]}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
@@ -19,14 +19,14 @@ export default function ConfirmModal({
         <h2 id="confirm-title">{title}</h2>
         <p id="confirm-message">{message}</p>
 
-        <div className="confirm-actions">
+        <div className={styles["confirm-actions"]}>
           <button type="button" onClick={onCancel} disabled={loading}>
             Cancel
           </button>
 
           <button
             type="button"
-            className="confirm-danger"
+            className={styles["confirm-danger"]}
             onClick={onConfirm}
             disabled={loading}
           >

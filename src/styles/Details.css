@@ -190,18 +190,6 @@
   gap: 12px;
 }
 
-.delete-button {
-  margin-right: auto;
-  background: transparent;
-  color: #c0392b;
-  border: 1px solid #e8b9b5;
-}
-
-.delete-button:hover {
-  background: #fff1f0;
-  border-color: #c0392b;
-}
-
 .book-notes {
   margin-top: 52px;
   padding-top: 32px;

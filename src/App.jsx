@@ -1,13 +1,12 @@
-import "./styles/Loading.css";
-
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router";
 
+import Loading from "./components/Loading/Loading";
 import { useSecretLogout } from "./lib/logoutSecret";
 import { supabase } from "./lib/supabase";
 import BookDetails from "./pages/BookDetails";
-import Library from "./pages/Library";
-import Login from "./pages/Login";
+import Library from "./pages/Library/Library";
+import Login from "./pages/Login/Login";
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -33,13 +32,7 @@ export default function App() {
     return () => subscription.unsubscribe();
   }, []);
 
-  if (loading)
-    return (
-      <div className="loading">
-        <div className="loading-spinner" />
-        <p>Loading...</p>
-      </div>
-    );
+  if (loading) return <Loading message="Loading..." />;
 
   return (
     <Routes>

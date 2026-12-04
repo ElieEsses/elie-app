@@ -1,7 +1,7 @@
-import "../styles/Stars.css";
-
 import { Star } from "lucide-react";
 import { useRef, useState } from "react";
+
+import styles from "./Stars.module.css";
 
 export default function Stars({ currentRating = 0, onChange }) {
   const [rating, setRating] = useState(currentRating);
@@ -21,7 +21,7 @@ export default function Stars({ currentRating = 0, onChange }) {
   }
 
   return (
-    <div className="stars-container">
+    <div className={styles["stars-container"]}>
       {[1, 2, 3, 4, 5].map((index) => (
         <PartialStar
           key={index}
@@ -43,9 +43,12 @@ function PartialStar({ onClick, fill = 1 }) {
   }[fill];
 
   return (
-    <span className="partial-star" onClick={onClick}>
-      <Star className="star-empty" />
-      <span className="star-fill" style={{ width: `${fillPercent}%` }}>
+    <span className={styles["partial-star"]} onClick={onClick}>
+      <Star className={styles["star-empty"]} />
+      <span
+        className={styles["star-fill"]}
+        style={{ width: `${fillPercent}%` }}
+      >
         <Star />
       </span>
     </span>
