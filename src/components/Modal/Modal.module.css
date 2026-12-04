@@ -92,7 +92,7 @@
     flex-direction: column;
     gap: 12px;
   }
-  .modal-actions .button {
+  .modal-actions > button {
     width: 100%;
   }
 }

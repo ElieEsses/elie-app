@@ -1,8 +1,9 @@
 import { Ellipsis, Pencil, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { apiFetch } from "../lib/api";
-import ConfirmModal from "./ConfirmModal/ConfirmModal";
+import { apiFetch } from "../../lib/api";
+import ConfirmModal from "../ConfirmModal/ConfirmModal";
+import styles from "./BookNotes.module.css";
 
 export default function BookNotes({ bookId }) {
   const [notes, setNotes] = useState([]);
@@ -140,13 +141,13 @@ export default function BookNotes({ bookId }) {
   }
 
   return (
-    <section className="book-notes">
-      <div className="notes-heading">
+    <section className={styles["book-notes"]}>
+      <div className={styles["notes-heading"]}>
         <h2>Thoughts</h2>
         {!loading && <span>{notes.length} notes</span>}
       </div>
 
-      <form className="note-editor" onSubmit={handleAddNote}>
+      <form className={styles["note-editor"]} onSubmit={handleAddNote}>
         <textarea
           placeholder="Write a thought about this book..."
           value={content}
@@ -157,23 +158,23 @@ export default function BookNotes({ bookId }) {
           rows={2}
         />
 
-        <div className="note-editor-footer">
+        <div className={styles["note-editor-footer"]}>
           <button type="submit" disabled={!content.trim() || saving}>
             {saving ? "Saving..." : "Add Note"}
           </button>
         </div>
       </form>
 
-      {error && <p className="notes-error">{error}</p>}
+      {error && <p className={styles["notes-error"]}>{error}</p>}
 
-      <div className="notes-list">
+      <div className={styles["notes-list"]}>
         {loading ? (
-          <p className="notes-empty">Loading notes...</p>
+          <p className={styles["notes-empty"]}>Loading notes...</p>
         ) : notes.length > 0 ? (
           notes.map((note) => (
-            <article key={note.id} className="book-note">
-              <div className="note-header">
-                <span className="note-date">
+            <article key={note.id} className={styles["book-note"]}>
+              <div className={styles["note-header"]}>
+                <span className={styles["note-date"]}>
                   {new Date(note.created_at).toLocaleDateString("en-US", {
                     month: "short",
                     day: "numeric",
@@ -183,7 +184,7 @@ export default function BookNotes({ bookId }) {
 
                 <button
                   type="button"
-                  className="note-menu-button"
+                  className={styles["note-menu-button"]}
                   onClick={() =>
                     setOpenMenuId(openMenuId === note.id ? null : note.id)
                   }
@@ -192,7 +193,7 @@ export default function BookNotes({ bookId }) {
                   <Ellipsis size={18} />
                 </button>
                 {openMenuId === note.id && (
-                  <div className="note-dropdown">
+                  <div className={styles["note-dropdown"]}>
                     <button
                       type="button"
                       onClick={() => {
@@ -207,7 +208,7 @@ export default function BookNotes({ bookId }) {
 
                     <button
                       type="button"
-                      className="note-dropdown-delete"
+                      className={styles["note-dropdown-delete"]}
                       onClick={() => {
                         setNoteIdToDelete(note.id);
                         setOpenMenuId(null);
@@ -221,7 +222,7 @@ export default function BookNotes({ bookId }) {
               </div>
 
               {noteIdToEdit === note.id ? (
-                <div className="note-editor">
+                <div className={styles["note-editor"]}>
                   <textarea
                     value={editContent}
                     onChange={(e) => setEditContent(e.target.value)}
@@ -229,10 +230,10 @@ export default function BookNotes({ bookId }) {
                     autoFocus
                   />
 
-                  <div className="note-editor-footer">
+                  <div className={styles["note-editor-footer"]}>
                     <button
                       type="button"
-                      className="edit-cancel-button"
+                      className={styles["edit-cancel-button"]}
                       onClick={() => setNoteIdToEdit(null)}
                     >
                       Cancel
@@ -253,7 +254,7 @@ export default function BookNotes({ bookId }) {
             </article>
           ))
         ) : (
-          <p className="notes-empty">
+          <p className={styles["notes-empty"]}>
             No notes yet. Add your first thought above.
           </p>
         )}

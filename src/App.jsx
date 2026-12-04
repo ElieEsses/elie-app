@@ -4,7 +4,7 @@ import { Navigate, Route, Routes } from "react-router";
 import Loading from "./components/Loading/Loading";
 import { useSecretLogout } from "./lib/logoutSecret";
 import { supabase } from "./lib/supabase";
-import BookDetails from "./pages/BookDetails";
+import BookDetails from "./pages/BookDetails/BookDetails";
 import Library from "./pages/Library/Library";
 import Login from "./pages/Login/Login";
 

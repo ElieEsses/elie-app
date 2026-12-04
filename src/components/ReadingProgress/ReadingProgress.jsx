@@ -1,8 +1,9 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
-import { apiFetch } from "../lib/api";
-import Stars from "./Stars/Stars";
+import { apiFetch } from "../../lib/api";
+import Stars from "../Stars/Stars";
+import styles from "./ReadingProgress.module.css";
 
 export default function ReadingProgress({ book, onBookUpdated, onError }) {
   const [pagesInput, setPagesInput] = useState(String(book.pages_read ?? 0));
@@ -82,11 +83,11 @@ export default function ReadingProgress({ book, onBookUpdated, onError }) {
   }
 
   return (
-    <div className="reading-section">
-      <div className="reading-section-row">
-        <div className="reading-status-group">
+    <div className={styles["reading-section"]}>
+      <div className={styles["reading-section-row"]}>
+        <div className={styles["reading-status-group"]}>
           <label htmlFor="reading-status">Reading status</label>
-          <div className="status-select">
+          <div className={styles["status-select"]}>
             <select
               id="reading-status"
               value={readingStatus}
@@ -99,13 +100,13 @@ export default function ReadingProgress({ book, onBookUpdated, onError }) {
             <ChevronDown size={16} />
           </div>
           {book.date_finished && book.status == "finished" && (
-            <p className="finished-date">
+            <p className={styles["finished-date"]}>
               Finished on {formatDate(book.date_finished)}
             </p>
           )}
         </div>
         {readingStatus == "finished" && (
-          <div className="reading-rating-group">
+          <div className={styles["reading-rating-group"]}>
             <label htmlFor="reading-label">Rating</label>
             <Stars currentRating={book.rating} onChange={handleRatingChange} />
           </div>
@@ -113,12 +114,16 @@ export default function ReadingProgress({ book, onBookUpdated, onError }) {
       </div>
 
       {(readingStatus == "finished" || readingStatus == "reading") && (
-        <div className={`reading-progress ${readingStatus}`}>
-          <div className="progress-header">
+        <div
+          className={`${styles["reading-progress"]} ${
+            readingStatus === "finished" ? styles.finished : ""
+          }`}
+        >
+          <div className={styles["progress-header"]}>
             <span>Reading progress</span>
-            <span className="progress-count">
+            <span className={styles["progress-count"]}>
               <input
-                className="pages-read-input"
+                className={styles["pages-read-input"]}
                 type="number"
                 min="0"
                 max={book.num_pages ?? 0}

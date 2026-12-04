@@ -1,0 +1,146 @@
+.reading-section {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.reading-section label,
+.progress-header {
+  font-size: 13px;
+  color: #777;
+}
+
+.reading-section-row {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: 24px;
+}
+
+.reading-status-group,
+.review-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reading-status-group,
+.reading-rating-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reading-progress {
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+
+.status-select {
+  position: relative;
+  width: 170px;
+}
+
+.status-select select {
+  appearance: none;
+  width: 100%;
+  padding: 9px 36px 9px 12px;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  background: white;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.status-select svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #777;
+}
+
+.reading-progress {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.progress-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pages-read-input {
+  width: 60px;
+  padding: 5px 8px;
+  box-sizing: border-box;
+  text-align: right;
+  font: inherit;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  color: #333;
+}
+
+.pages-read-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.pages-read-input:disabled {
+  background: #f7f7f7;
+  color: #888;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.reading-progress progress {
+  display: block;
+  width: 100%;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.reading-progress.finished progress {
+  accent-color: #3c9663;
+}
+
+.finished-date {
+  font-size: 12px;
+  color: #999;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .reading-progress {
+    padding-right: 12px;
+    box-sizing: border-box;
+  }
+
+  .pages-read-input {
+    width: 60px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .pages-read-input,
+  .status-select select {
+    font-size: 16px;
+  }
+
+  .status-select select {
+    color: #333;
+    -webkit-text-fill-color: #333;
+  }
+}
