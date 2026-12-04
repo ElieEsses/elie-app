@@ -18,7 +18,7 @@ export async function apiFetch(endpoint, options = {}) {
     const data = await response.json();
     console.log("Backend error:", data);
 
-    throw new Error(data.detail || `API error: ${response.statusText}`);
+    throw new Error(data.detail || data.error || `API error: ${response.status}`);
   }
 
   if (response.status === 204) {
