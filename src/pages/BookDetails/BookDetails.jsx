@@ -1,17 +1,16 @@
-import "../styles/Details.css";
-
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 
-import AddBookModal from "../components/AddBookModal/AddBookModal";
-import BookDetailsActions from "../components/BookDetailsActions";
-import BookNotes from "../components/BookNotes";
-import ConfirmModal from "../components/ConfirmModal/ConfirmModal";
-import Loading from "../components/Loading/Loading";
-import NfcModal from "../components/NfcModal/NfcModal";
-import ReadingProgress from "../components/ReadingProgress";
-import { apiFetch } from "../lib/api";
+import AddBookModal from "../../components/AddBookModal/AddBookModal";
+import BookDetailsActions from "../../components/BookDetailsActions/BookDetailsActions";
+import BookNotes from "../../components/BookNotes/BookNotes";
+import ConfirmModal from "../../components/ConfirmModal/ConfirmModal";
+import Loading from "../../components/Loading/Loading";
+import NfcModal from "../../components/NfcModal/NfcModal";
+import ReadingProgress from "../../components/ReadingProgress/ReadingProgress";
+import { apiFetch } from "../../lib/api";
+import styles from "./BookDetails.module.css";
 
 export default function BookDetails() {
   const navigate = useNavigate();
@@ -86,8 +85,8 @@ export default function BookDetails() {
   }
 
   return (
-    <div className="book-details-page">
-      <Link to="/library" className="back-link">
+    <div className={styles["book-details-page"]}>
+      <Link to="/library" className={styles["back-link"]}>
         <ArrowLeft size={17} />
         Back to library
       </Link>
@@ -98,16 +97,16 @@ export default function BookDetails() {
         <p className="error">{error}</p>
       ) : book ? (
         <>
-          <div className="book-detail-content">
+          <div className={styles["book-detail-content"]}>
             <img
-              className="detail-cover"
+              className={styles["detail-cover"]}
               src={book.cover_url}
               alt={`Cover of ${book.title}`}
             />
 
-            <div className="detail-info">
-              <div className="book-metadata">
-                <div className="book-title-row">
+            <div className={styles["detail-info"]}>
+              <div className={styles["book-metadata"]}>
+                <div className={styles["book-title-row"]}>
                   <h1>{book.title}</h1>
                   <BookDetailsActions
                     onShowNfcModal={() => setShowNfcModal(true)}
