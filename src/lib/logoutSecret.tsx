@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { supabase } from "./supabase";
+import { apiFetch } from "./api";
 
 export function useSecretLogout() {
   useEffect(() => {
@@ -20,7 +20,7 @@ export function useSecretLogout() {
 
       if (previousKey === ":" && event.key === "q") {
         previousKey = "";
-        await supabase.auth.signOut();
+        await apiFetch("/auth/logout", { method: "POST" });
         window.location.replace("/login");
         return;
       }
