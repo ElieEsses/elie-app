@@ -1,3 +1,4 @@
+import confetti from "canvas-confetti";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
@@ -12,6 +13,16 @@ export default function ReadingProgress({ book, onBookUpdated, onError }) {
     ? book.status
     : "unread";
 
+  function confettiAnimation() {
+    confetti({
+      particleCount: 500,
+      spread: 120,
+      origin: { y: 0.8 },
+      startVelocity: 55,
+      colors: ["#C9A45C", "#F4E8CF", "#7D93B8"],
+    });
+    }
+
   async function handleStatusChange(status) {
     try {
       const updatedBook = await apiFetch(`/books/${book.id}/progress`, {
@@ -21,6 +32,10 @@ export default function ReadingProgress({ book, onBookUpdated, onError }) {
         },
         body: JSON.stringify({ status }),
       });
+
+      if (book.status !== "finished" && updatedBook.status === "finished") {
+        confettiAnimation();
+      }
 
       onBookUpdated(updatedBook);
       setPagesInput(String(updatedBook.pages_read));
@@ -38,6 +53,11 @@ export default function ReadingProgress({ book, onBookUpdated, onError }) {
         },
         body: JSON.stringify({ pages_read }),
       });
+
+      if (book.status !== "finished" && updatedBook.status === "finished") {
+        console.log("Celebrate!");
+        confettiAnimation();
+      }
 
       onBookUpdated(updatedBook);
       setPagesInput(String(updatedBook.pages_read));
