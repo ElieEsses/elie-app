@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Navigate, Route, Routes } from "react-router";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 
 import Loading from "./components/Loading/Loading";
 import { apiFetch } from "./lib/api";
@@ -11,6 +11,7 @@ import Login from "./pages/Login/Login";
 export default function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const location = useLocation();
 
   useSecretLogout();
 
@@ -43,7 +44,7 @@ export default function App() {
       {/* book details route, redirects to /login if not authenticated */}
       <Route
         path="/library/:bookId"
-        element={user ? <BookDetails /> : <Navigate to="/login" replace />}
+        element={user ? <BookDetails /> : <Navigate to="/login" state={{ from: location.pathname }} replace />}
       />
       {/* login route, redirects to /library if already authenticated */}
       <Route
@@ -52,7 +53,7 @@ export default function App() {
           !user ? (
             <Login onLogin={setUser} />
           ) : (
-            <Navigate to="/library" replace />
+            <Navigate to={location.state?.from || "/library"} replace />
           )
         }
       />
