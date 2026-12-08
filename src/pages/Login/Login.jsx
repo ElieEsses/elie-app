@@ -6,7 +6,7 @@ import styles from "./Login.module.css";
 export default function Login({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(null);``
 
   async function handleLogin(e) {
     e.preventDefault();
